@@ -1,3 +1,4 @@
+# Deploys the gh-pages branch to GitHub Pages on every push to main.
 name: Deploy site
 
 on:
