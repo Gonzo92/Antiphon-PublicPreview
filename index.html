@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antiphon — real-device Android test bench</title>
+<meta name="description" content="Antiphon runs repeatable Android voice-call and browsing scenarios on real phones over USB. YAML scenarios, two-device MO/MT calls, unattended night runs, stored evidence. Free Public Preview for Windows.">
+<meta name="theme-color" content="#0A0A0B">
+<meta property="og:title" content="Antiphon — independent by design, in sync when it matters">
+<meta property="og:description" content="Repeatable real-device Android test automation from one Windows desktop. Free Public Preview, full build and Linux on request.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="promo-poster.jpg">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 34'%3E%3Cpath d='M2 8 L14 4 L18 11 L15 16 L19 23 L10 30 L3 27 L6 18 Z' fill='%23E4D9BF'/%3E%3Cpath d='M40 6 L28 9 L24 15 L27 20 L23 25 L32 31 L39 28 L36 19 Z' fill='%23E4D9BF'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Antiphon">
+    <svg class="mark" viewBox="0 0 44 34" aria-hidden="true">
+      <path d="M2 8 L14 4 L18 11 L15 16 L19 23 L10 30 L3 27 L6 18 Z"/>
+      <path d="M40 6 L28 9 L24 15 L27 20 L23 25 L32 31 L39 28 L36 19 Z"/>
+    </svg>
+    <span class="brand-text">Antiphon</span>
+    <span class="brand-tag">Mobile Test Bench</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#what">What it does</a>
+    <a href="#how">How it works</a>
+    <a href="#film">Film</a>
+    <a href="#preview">Preview</a>
+    <a href="#access">Full build</a>
+  </nav>
+  <a class="nav-cta" href="#preview">Download</a>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span>Real-device Android test bench · Windows x64</p>
+        <h1>
+          <span class="line">Two phones.</span>
+          <span class="line">One script.</span>
+          <span class="line serif-italic">A repeatable call test.</span>
+        </h1>
+        <p class="lead">Antiphon drives real Android devices over USB. Write the scenario in YAML, assign a caller and a receiver, and it runs the calls, keeps the results and shows the evidence. On your desk, at night, without a device farm.</p>
+        <div class="actions">
+          <a class="btn primary" href="#preview">Download the free preview</a>
+          <a class="btn ghost" href="#film"><span class="play-dot" aria-hidden="true"></span>Watch the film</a>
+        </div>
+        <p class="hero-note">73 seconds · 1080p · no voiceover. Full build and Linux on request.</p>
+      </div>
+
+      <div class="bench" aria-hidden="true">
+        <svg viewBox="0 0 520 300" class="bench-svg">
+          <defs>
+            <linearGradient id="phoneFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#17171A"/>
+              <stop offset="1" stop-color="#0C0C0E"/>
+            </linearGradient>
+            <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#E4D9BF" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#E4D9BF" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#E4D9BF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <g class="phone" transform="translate(34 46)">
+            <rect x="0" y="0" width="96" height="196" rx="18" fill="url(#phoneFill)" stroke="#3A3A3F"/>
+            <rect x="8" y="10" width="80" height="176" rx="12" fill="none" stroke="#2C2C30"/>
+            <circle cx="48" cy="86" r="20" fill="none" stroke="#E4D9BF" stroke-opacity=".55"/>
+            <text x="48" y="91" text-anchor="middle" class="bench-label">M1</text>
+            <text x="48" y="126" text-anchor="middle" class="bench-sub">MO</text>
+          </g>
+
+          <g class="phone" transform="translate(390 46)">
+            <rect x="0" y="0" width="96" height="196" rx="18" fill="url(#phoneFill)" stroke="#3A3A3F"/>
+            <rect x="8" y="10" width="80" height="176" rx="12" fill="none" stroke="#2C2C30"/>
+            <circle cx="48" cy="86" r="20" fill="none" stroke="#E4D9BF" stroke-opacity=".55"/>
+            <text x="48" y="91" text-anchor="middle" class="bench-label">M2</text>
+            <text x="48" y="126" text-anchor="middle" class="bench-sub">MT</text>
+          </g>
+
+          <path id="arc" d="M140 200 C 210 120, 310 120, 380 200" fill="none" stroke="url(#beam)" stroke-width="1.4" stroke-dasharray="5 7"/>
+          <circle r="4" fill="#E4D9BF">
+            <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#arc"/>
+            </animateMotion>
+          </circle>
+          <circle r="12" fill="none" stroke="#E4D9BF" stroke-opacity=".25">
+            <animateMotion dur="5s" repeatCount="indefinite">
+              <mpath href="#arc"/>
+            </animateMotion>
+          </circle>
+
+          <text x="260" y="266" text-anchor="middle" class="bench-foot">m1 ↔ m2 · shared call rendezvous</text>
+        </svg>
+      </div>
+    </div>
+
+    <figure class="hero-shot" data-parallax="0.06">
+      <img src="ui-workspace.jpg" alt="Antiphon desktop application, Main — Operations Hub" width="1327" height="470">
+    </figure>
+  </section>
+
+  <section class="strip" aria-label="Key numbers">
+    <div class="strip-inner">
+      <div class="stat"><span class="num">413</span><span class="lbl">automated tests behind the build</span></div>
+      <div class="stat"><span class="num">2</span><span class="lbl">physical devices in one coordinated call</span></div>
+      <div class="stat"><span class="num">2 h</span><span class="lbl">of active night-run time per session</span></div>
+      <div class="stat"><span class="num">0</span><span class="lbl">cloud accounts, farms or telemetry</span></div>
+    </div>
+  </section>
+
+  <section id="what" class="section">
+    <header class="s-head reveal">
+      <span class="idx">01 / Capability</span>
+      <h2>What it does</h2>
+      <p>Everything a phone lab does by hand, turned into a scenario that runs the same way every time.</p>
+    </header>
+    <div class="cards">
+      <article class="reveal" style="--d:.02s">
+        <span class="card-idx">01</span>
+        <h3>YAML scenarios</h3>
+        <p>Write, validate and queue test definitions instead of clicking through phones by hand. Five starter templates: browsing, streaming, call, data connectivity, network toggle.</p>
+      </article>
+      <article class="reveal" style="--d:.08s">
+        <span class="card-idx">02</span>
+        <h3>Coordinated MO/MT calls</h3>
+        <p>One shared call across two explicitly assigned devices. Caller and receiver roles, ringing, answer, active state, hang up. A state machine, not a timer.</p>
+      </article>
+      <article class="reveal" style="--d:.14s">
+        <span class="card-idx">03</span>
+        <h3>Two device lanes</h3>
+        <p>Independent queues per phone with a shared call rendezvous, so long sequences keep moving without manual babysitting.</p>
+      </article>
+      <article class="reveal" style="--d:.02s">
+        <span class="card-idx">04</span>
+        <h3>Night runs</h3>
+        <p>Ordered repetition with explicit iteration and deadline policies. Pause, resume and stop wait for a safe device boundary and verify it is the same physical phone.</p>
+      </article>
+      <article class="reveal" style="--d:.08s">
+        <span class="card-idx">05</span>
+        <h3>Evidence, not screenshots</h3>
+        <p>Every attempt, step and result lands in a local database. Timelines, logs and cleanup state stay with the run, ready to hand to an engineer.</p>
+      </article>
+      <article class="reveal" style="--d:.14s">
+        <span class="card-idx">06</span>
+        <h3>Local by design</h3>
+        <p>Runs on a Windows workstation with phones plugged in. No cloud account, no device farm, no data leaving the lab.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="how" class="section how">
+    <header class="s-head reveal">
+      <span class="idx">02 / Workflow</span>
+      <h2>Connect, describe, walk away</h2>
+      <p>Three steps from a bare phone to stored evidence.</p>
+    </header>
+    <div class="how-grid">
+      <ol class="steps">
+        <li class="reveal" style="--d:.02s">
+          <span class="step-no">1</span>
+          <div><h3>Connect</h3><p>Plug in two Android phones with USB debugging. Antiphon lists them by serial.</p></div>
+        </li>
+        <li class="reveal" style="--d:.1s">
+          <span class="step-no">2</span>
+          <div><h3>Describe</h3><p>Pick a template and edit the YAML: dial, wait for ringing, answer, verify, end call.</p></div>
+        </li>
+        <li class="reveal" style="--d:.18s">
+          <span class="step-no">3</span>
+          <div><h3>Run</h3><p>Start the queue and leave. Results and diagnostics are stored per attempt.</p></div>
+        </li>
+      </ol>
+      <div class="code-wrap reveal" style="--d:.12s">
+        <div class="code-bar"><span>call-smoke.yaml</span><span class="mono">validated · queued</span></div>
+        <pre class="code"><code><span class="c-key">name:</span> call-smoke
+<span class="c-key">steps:</span>
+  - <span class="c-key">action:</span> Prepare
+  - <span class="c-key">action:</span> Dial
+  - <span class="c-key">action:</span> WaitForRinging
+  - <span class="c-key">action:</span> Answer
+  - <span class="c-key">action:</span> WaitForActive
+  - <span class="c-key">action:</span> VerifyCall
+  - <span class="c-key">action:</span> EndCall</code></pre>
+      </div>
+    </div>
+    <figure class="lanes reveal">
+      <div class="lanes-head">
+        <span>Night Run · Device Lanes</span>
+        <span>Illustrative plan</span>
+      </div>
+      <div class="lanes-body">
+        <div class="lane">
+          <div class="lane-top"><span class="lane-id">M1</span><span class="lane-role">MO</span></div>
+          <ol class="lane-q">
+            <li>Browsing</li>
+            <li>Streaming</li>
+            <li class="wait">Call · waits</li>
+          </ol>
+        </div>
+        <div class="lane-link" aria-hidden="true">
+          <svg viewBox="0 0 260 70" preserveAspectRatio="none">
+            <path id="laneArc" d="M6 58 C 74 4, 186 4, 254 58" fill="none" stroke="#E4D9BF" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="4 6"/>
+            <circle r="3" fill="#E4D9BF">
+              <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#laneArc"/></animateMotion>
+            </circle>
+          </svg>
+          <span class="lane-tag">One shared call · joins at the next safe boundary</span>
+        </div>
+        <div class="lane">
+          <div class="lane-top"><span class="lane-id">M2</span><span class="lane-role">MT</span></div>
+          <ol class="lane-q">
+            <li>Streaming</li>
+            <li>Browsing</li>
+            <li class="wait">Call · answers</li>
+          </ol>
+        </div>
+      </div>
+      <figcaption>Each phone follows its own queue. The shared call is the only place the two lanes meet.</figcaption>
+    </figure>
+  </section>
+
+  <section id="film" class="section film">
+    <header class="s-head reveal">
+      <span class="idx">03 / Film</span>
+      <h2>Seventy-three seconds, the whole bench</h2>
+      <p>Screen-recorded from the preview build. No actors, no stock footage.</p>
+    </header>
+    <div class="player reveal" id="player">
+      <img class="poster" src="promo-poster.jpg" alt="Antiphon promotional film, M1 and M2 coordinated call" width="1280" height="720">
+      <button class="play" type="button" aria-label="Play the Antiphon film">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+      </button>
+      <span class="player-tag mono">ANTIPHON · PUBLIC PREVIEW · 1080p</span>
+    </div>
+    <p class="film-note">The film streams from the GitHub release. Nothing loads until you press play.</p>
+  </section>
+
+  <section id="preview" class="section preview">
+    <div class="preview-copy">
+      <header class="s-head reveal">
+        <span class="idx">04 / Public preview</span>
+        <h2>Free to download, free to evaluate</h2>
+        <p>A working Windows build with two limits, and no subscription, key or countdown behind them.</p>
+      </header>
+      <div class="meters">
+        <div class="meter reveal" style="--w:100%">
+          <div class="meter-top"><span>Physical devices per session</span><span class="mono">2 / 2</span></div>
+          <div class="bar"><i style="--w:100%"></i></div>
+        </div>
+        <div class="meter reveal" style="--w:100%">
+          <div class="meter-top"><span>Active night-run time per session</span><span class="mono">2 h</span></div>
+          <div class="bar"><i style="--w:100%"></i></div>
+        </div>
+        <div class="meter reveal" style="--w:100%">
+          <div class="meter-top"><span>Separate sessions</span><span class="mono">unlimited</span></div>
+          <div class="bar"><i style="--w:100%"></i></div>
+        </div>
+      </div>
+      <ul class="checks reveal">
+        <li>Windows desktop client, .NET runtime included</li>
+        <li>Results stored locally in SQLite, next to the run</li>
+        <li>Installer is unsigned: verify the published SHA-256 before running it</li>
+      </ul>
+      <div class="actions reveal">
+        <a class="btn primary" href="https://github.com/Gonzo92/Antiphon-PublicPreview/releases/tag/v0.1.0-preview" target="_blank" rel="noreferrer">Download for Windows</a>
+        <a class="btn ghost" href="https://github.com/Gonzo92/Antiphon-PublicPreview" target="_blank" rel="noreferrer">View on GitHub</a>
+      </div>
+      <p class="note reveal">Radio KPI capture (RSRP, RSRQ, SINR) is on the roadmap. Until it ships, the app reports it as unavailable rather than guessing values.</p>
+    </div>
+    <figure class="preview-shot reveal">
+      <img src="ui-call.jpg" alt="Antiphon coordinated call across two devices" width="1245" height="442" loading="lazy">
+      <figcaption>A shared call, two independent queues. Antiphon waits for the partner at a safe boundary, then lets both devices carry on.</figcaption>
+    </figure>
+  </section>
+
+  <section id="access" class="section access">
+    <div class="access-grid">
+      <div class="access-copy">
+        <header class="s-head reveal">
+          <span class="idx">05 / Beyond the preview</span>
+          <h2>Full build, Linux, extended evaluation</h2>
+          <p>The preview is the free tier. If you need M3/M4 device lanes, network and reboot recovery, longer night runs, a commercial licence or the Linux build, write and tell me what your lab looks like.</p>
+        </header>
+        <ul class="checks reveal">
+          <li><strong>Full build</strong> — the complete feature set, licensed per bench</li>
+          <li><strong>Linux</strong> — in development, early access by arrangement</li>
+          <li><strong>Extended evaluation</strong> — more devices or more night-run hours for a pilot</li>
+        </ul>
+        <p class="mail-line reveal">Prefer email? <a href="mailto:galaz92@gmail.com">galaz92@gmail.com</a></p>
+      </div>
+
+      <form class="contact reveal" id="contactForm" novalidate>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@lab.example">
+        </div>
+        <div class="field">
+          <label for="f-topic">I am asking about</label>
+          <select id="f-topic" name="topic">
+            <option>Full build / commercial licence</option>
+            <option>Linux build</option>
+            <option>Extended evaluation or pilot</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" rows="4" required placeholder="Devices, test types, how many hours a week, anything that matters."></textarea>
+        </div>
+        <button class="btn primary wide" type="submit">Compose the email</button>
+        <p class="form-note">This page is static, so the button opens your mail app with the message ready. Nothing is sent until you press send there.</p>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section who">
+    <header class="s-head reveal">
+      <span class="idx">06 / Audience</span>
+      <h2>Who it is for</h2>
+    </header>
+    <div class="who-grid">
+      <p class="reveal">Test engineers in telecom labs and QA teams who still reproduce voice calls by hand: a person dials, waits, writes down what happened, then does it again for the next phone.</p>
+      <p class="reveal" style="--d:.1s">Antiphon turns that into a scenario that runs the same way every time, on the same two devices, with a record you can hand over.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <svg class="mark" viewBox="0 0 44 34" aria-hidden="true">
+        <path d="M2 8 L14 4 L18 11 L15 16 L19 23 L10 30 L3 27 L6 18 Z"/>
+        <path d="M40 6 L28 9 L24 15 L27 20 L23 25 L32 31 L39 28 L36 19 Z"/>
+      </svg>
+      <p>Antiphon — built by Mateusz Gałązka. Named after <em>antíphōnos</em>, sounding in response.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#preview">Preview</a>
+      <a href="#film">Film</a>
+      <a href="#access">Full build</a>
+      <a href="https://github.com/Gonzo92/Antiphon-PublicPreview" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="mailto:galaz92@gmail.com">Email</a>
+    </div>
+    <p class="foot-legal">© 2026 Mateusz Gałązka · Antiphon Public Preview is proprietary freeware for evaluation.</p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
