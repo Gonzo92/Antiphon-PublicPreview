@@ -2,6 +2,19 @@
   <img src="media/antiphon-header.png" alt="Antiphon — Mobile Test Bench" width="100%" />
 </p>
 
+<p align="center">
+  [![android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/topics/android)
+  [![adb](https://img.shields.io/badge/ADB-34A853?style=flat-square&logo=android&logoColor=white)](https://github.com/topics/adb)
+  [![test-automation](https://img.shields.io/badge/Test%20automation-1565C0?style=flat-square)](https://github.com/topics/test-automation)
+  [![mobile-testing](https://img.shields.io/badge/Mobile%20testing-0277BD?style=flat-square)](https://github.com/topics/mobile-testing)
+  [![device-farm](https://img.shields.io/badge/Device%20farm-6A1B9A?style=flat-square)](https://github.com/topics/device-farm)
+  [![yaml](https://img.shields.io/badge/YAML-CB171E?style=flat-square&logo=yaml&logoColor=white)](https://github.com/topics/yaml)
+  [![csharp](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=c-sharp&logoColor=white)](https://github.com/topics/csharp)
+  [![dotnet](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://github.com/topics/dotnet)
+  [![telecom](https://img.shields.io/badge/Telecom-00838F?style=flat-square)](https://github.com/topics/telecom)
+  [![voice-call-testing](https://img.shields.io/badge/Voice%20call%20testing-455A64?style=flat-square)](https://github.com/topics/voice-call-testing)
+  [![windows](https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white)](https://github.com/topics/windows)
+</p>
 Antiphon is an independently built Windows desktop application for real-device Android test automation. It is created and maintained by one developer, Mateusz Gałązka (GNZ).
 
 The name comes from the Ancient Greek **ἀντίφωνος · antíphōnos** — “sounding in response.” Independent devices, coordinated execution.
